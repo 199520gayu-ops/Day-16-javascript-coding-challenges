@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>JavaScript Mini Apps</title>
+
+<style>
+/* ===== RESET ===== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f4f6f8;
+  color: #333;
+}
+
+/* ===== NAV DRAWER ===== */
+.menu-btn {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  font-size: 22px;
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  left: -240px;
+  width: 240px;
+  height: 100%;
+  background: #1f2933;
+  padding: 30px 20px;
+  transition: 0.3s;
+  z-index: 1000;
+}
+
+.drawer.open {
+  left: 0;
+}
+
+.drawer h3 {
+  color: white;
+  margin-bottom: 25px;
+}
+
+.drawer a {
+  display: block;
+  color: #cbd5e1;
+  text-decoration: none;
+  margin: 15px 0;
+  font-size: 16px;
+}
+
+.drawer a:hover {
+  color: white;
+}
+
+/* ===== MAIN CONTENT ===== */
+main {
+  padding: 40px 20px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.app-card {
+  background: white;
+  padding: 25px;
+  border-radius: 14px;
+  margin-bottom: 30px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.app-card h2 {
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+/* ===== INPUTS & BUTTONS ===== */
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+button.action {
+  background: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button.action:hover {
+  background: #0056b3;
+}
+
+/* ===== WEATHER ===== */
+.weather-result {
+  margin-top: 15px;
+  padding: 15px;
+  background: #eef4ff;
+  border-radius: 8px;
+}
+
+/* ===== NEWS ===== */
+.news-card {
+  background: #f8fafc;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+/* ===== NOTES ===== */
+.note {
+  background: #f8fafc;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.note button {
+  background: #dc3545;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MENU BUTTON -->
+<button class="menu-btn" onclick="toggleDrawer()">☰</button>
+
+<!-- NAV DRAWER -->
+<div class="drawer" id="drawer">
+  <h3>Mini Apps</h3>
+  <a href="#weather">🌤 Weather</a>
+  <a href="#news">📰 News</a>
+  <a href="#notes">📝 Notes</a>
+</div>
+
+<!-- MAIN CONTENT -->
+<main>
+
+  <!-- WEATHER APP -->
+  <section id="weather" class="app-card">
+    <h2>🌤 Weather App</h2>
+    <input type="text" id="city" placeholder="Enter city name">
+    <button class="action" onclick="getWeather()">Get Weather</button>
+    <div class="weather-result" id="weatherResult"></div>
+  </section>
+
+  <!-- NEWS APP -->
+  <section id="news" class="app-card">
+    <h2>📰 News App</h2>
+    <button class="action" onclick="getNews()">Load Latest News</button>
+    <div id="newsList"></div>
+  </section>
+
+  <!-- NOTES CRUD -->
+  <section id="notes" class="app-card">
+    <h2>📝 Notes App (CRUD)</h2>
+    <input type="text" id="title" placeholder="Note title">
+    <textarea id="content" placeholder="Note content"></textarea>
+    <button class="action" onclick="addNote()">Add Note</button>
+    <div id="notesList"></div>
+  </section>
+
+</main>
+
+<script>
+/* ===== NAV DRAWER ===== */
+function toggleDrawer() {
+  document.getElementById("drawer").classList.toggle("open");
+}
+
+/* ===== WEATHER APP ===== */
+
+function getWeather() {
+  const city = document.getElementById("city").value.trim();
+
+  if (!city) {
+    weatherResult.innerText = "Please enter a city";
+    return;
+  }
+
+  // MOCK DATA (no API needed)
+  const mockWeather = {
+    name: city,
+    country: "IN",
+    temp: 29,
+    desc: "Partly cloudy"
+  };
+
+  document.getElementById("weatherResult").innerHTML = `
+    <strong>${mockWeather.name}, ${mockWeather.country}</strong><br>
+    🌡 Temperature: ${mockWeather.temp} °C<br>
+    ☁ Weather: ${mockWeather.desc}
+  `;
+}
+
+/* ===== NEWS APP ===== */
+function getNews() {
+  const newsList = document.getElementById("newsList");
+
+  const mockNews = [
+    {
+      title: "JavaScript Remains Top Programming Language",
+      desc: "Developers prefer JS for frontend and backend development.",
+      url: "#"
+    },
+    {
+      title: "AI Boosts Web Development",
+      desc: "AI tools improve productivity for developers.",
+      url: "#"
+    }
+  ];
+
+  newsList.innerHTML = "";
+
+  mockNews.forEach(news => {
+    newsList.innerHTML += `
+      <div class="news-card">
+        <strong>${news.title}</strong>
+        <p>${news.desc}</p>
+        <a href="${news.url}">Read more</a>
+      </div>
+    `;
+  });
+}
+
+/* ===== NOTES CRUD ===== */
+let notes = [];
+
+function addNote() {
+  const title = document.getElementById("title").value;
+  const content = document.getElementById("content").value;
+
+  if (!title || !content) return;
+
+  notes.push({ title, content });
+  document.getElementById("title").value = "";
+  document.getElementById("content").value = "";
+
+  renderNotes();
+}
+
+function deleteNote(index) {
+  notes.splice(index, 1);
+  renderNotes();
+}
+
+function renderNotes() {
+  const list = document.getElementById("notesList");
+  list.innerHTML = "";
+
+  notes.forEach((note, i) => {
+    list.innerHTML += `
+      <div class="note">
+        <div>
+          <strong>${note.title}</strong><br>
+          <small>${note.content}</small>
+        </div>
+        <button onclick="deleteNote(${i})">Delete</button>
+      </div>
+    `;
+  });
+}
+</script>
+
+</body>
+</html>
+
